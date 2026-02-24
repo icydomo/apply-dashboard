@@ -5,11 +5,11 @@ import { calls, callsOverWeek, callOutcomes, recentActivity } from "@/lib/demo-d
 
 const container = {
   hidden: { opacity: 0 },
-  show: { opacity: 1, transition: { staggerChildren: 0.06 } },
+  show: { opacity: 1, transition: { staggerChildren: 0.08 } },
 };
 const item = {
-  hidden: { opacity: 0, y: 12 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: [0.23, 1, 0.32, 1] as [number, number, number, number] } },
+  hidden: { opacity: 0, y: 16, scale: 0.98 },
+  show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.5, ease: [0.23, 1, 0.32, 1] as [number, number, number, number] } },
 };
 
 const todayCalls = calls.filter(c => {
@@ -38,10 +38,10 @@ const activityIcons = {
 export default function Dashboard() {
   return (
     <motion.div variants={container} initial="hidden" animate="show" className="space-y-6 page-transition">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground">Dashboard</h1>
+      <motion.div variants={item}>
+        <h1 className="text-2xl font-semibold text-foreground">Dashboard</h1>
         <p className="text-sm text-muted-foreground mt-1">Overview of your AI voice calling system</p>
-      </div>
+      </motion.div>
 
       {/* Stat cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -49,8 +49,8 @@ export default function Dashboard() {
           <motion.div key={stat.label} variants={item} className="apple-card apple-card-lift p-5">
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-xs font-medium text-muted-foreground">{stat.label}</p>
-                <p className="text-2xl font-semibold text-foreground mt-1 tracking-tight">{stat.value}</p>
+                <p className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider">{stat.label}</p>
+                <p className="text-[28px] font-semibold text-foreground mt-1.5 leading-none">{stat.value}</p>
               </div>
               <div className={`stat-icon ${stat.color}`}>
                 <stat.icon className="w-5 h-5" />
@@ -62,20 +62,21 @@ export default function Dashboard() {
 
       {/* Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <motion.div variants={item} className="apple-card p-5 lg:col-span-2">
-          <h3 className="text-sm font-semibold text-foreground mb-4">Calls Over Last 7 Days</h3>
+        <motion.div variants={item} className="apple-card p-6 lg:col-span-2">
+          <h3 className="text-sm font-semibold text-foreground mb-5">Calls Over Last 7 Days</h3>
           <ResponsiveContainer width="100%" height={240}>
             <LineChart data={callsOverWeek}>
-              <CartesianGrid strokeDasharray="3 3" stroke="hsl(240, 6%, 90%)" vertical={false} />
-              <XAxis dataKey="day" tick={{ fontSize: 12, fill: "hsl(240, 1%, 53%)" }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fontSize: 12, fill: "hsl(240, 1%, 53%)" }} axisLine={false} tickLine={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="hsl(240, 6%, 92%)" vertical={false} />
+              <XAxis dataKey="day" tick={{ fontSize: 11, fill: "hsl(240, 1%, 60%)" }} axisLine={false} tickLine={false} />
+              <YAxis tick={{ fontSize: 11, fill: "hsl(240, 1%, 60%)" }} axisLine={false} tickLine={false} width={30} />
               <Tooltip
                 contentStyle={{
                   background: "hsl(0, 0%, 100%)",
-                  border: "1px solid hsl(240, 6%, 90%)",
-                  borderRadius: 12,
-                  boxShadow: "0 4px 12px rgba(0,0,0,0.08)",
+                  border: "1px solid hsl(240, 6%, 92%)",
+                  borderRadius: 14,
+                  boxShadow: "0 8px 24px rgba(0,0,0,0.08)",
                   fontSize: 12,
+                  padding: '8px 14px',
                 }}
               />
               <Line type="monotone" dataKey="calls" stroke="hsl(211, 100%, 50%)" strokeWidth={2.5} dot={false} />
@@ -84,11 +85,11 @@ export default function Dashboard() {
           </ResponsiveContainer>
         </motion.div>
 
-        <motion.div variants={item} className="apple-card p-5">
-          <h3 className="text-sm font-semibold text-foreground mb-4">Call Outcomes</h3>
+        <motion.div variants={item} className="apple-card p-6">
+          <h3 className="text-sm font-semibold text-foreground mb-5">Call Outcomes</h3>
           <ResponsiveContainer width="100%" height={180}>
             <PieChart>
-              <Pie data={callOutcomes} cx="50%" cy="50%" innerRadius={50} outerRadius={75} paddingAngle={3} dataKey="value">
+              <Pie data={callOutcomes} cx="50%" cy="50%" innerRadius={50} outerRadius={75} paddingAngle={3} dataKey="value" strokeWidth={0}>
                 {callOutcomes.map((entry, i) => (
                   <Cell key={i} fill={entry.color} />
                 ))}
@@ -96,16 +97,17 @@ export default function Dashboard() {
               <Tooltip
                 contentStyle={{
                   background: "hsl(0, 0%, 100%)",
-                  border: "1px solid hsl(240, 6%, 90%)",
-                  borderRadius: 12,
+                  border: "1px solid hsl(240, 6%, 92%)",
+                  borderRadius: 14,
                   fontSize: 12,
+                  boxShadow: "0 8px 24px rgba(0,0,0,0.08)",
                 }}
               />
             </PieChart>
           </ResponsiveContainer>
-          <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2">
+          <div className="flex flex-wrap gap-x-4 gap-y-1 mt-3">
             {callOutcomes.map((o) => (
-              <div key={o.name} className="flex items-center gap-1.5 text-xs text-muted-foreground">
+              <div key={o.name} className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
                 <div className="w-2 h-2 rounded-full" style={{ background: o.color }} />
                 {o.name}
               </div>
@@ -115,17 +117,17 @@ export default function Dashboard() {
       </div>
 
       {/* Recent Activity */}
-      <motion.div variants={item} className="apple-card p-5">
+      <motion.div variants={item} className="apple-card p-6">
         <h3 className="text-sm font-semibold text-foreground mb-4">Recent Activity</h3>
         <div className="space-y-0">
           {recentActivity.map((a) => (
-            <div key={a.id} className="flex items-start gap-3 py-3 border-b border-border/50 last:border-0 hover:bg-secondary/30 -mx-2 px-2 rounded-lg transition-colors">
+            <div key={a.id} className="flex items-start gap-3 py-3.5 border-b border-border/30 last:border-0 hover:bg-secondary/20 -mx-3 px-3 rounded-xl transition-all duration-200">
               <div className="mt-0.5">{activityIcons[a.type]}</div>
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium text-foreground">{a.action}</p>
                 <p className="text-xs text-muted-foreground mt-0.5 truncate">{a.detail}</p>
               </div>
-              <span className="text-xs text-muted-foreground whitespace-nowrap">{a.time}</span>
+              <span className="text-[11px] text-muted-foreground/70 whitespace-nowrap">{a.time}</span>
             </div>
           ))}
         </div>

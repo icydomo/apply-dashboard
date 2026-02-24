@@ -27,26 +27,47 @@ export default function Login() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-background relative overflow-hidden p-4">
-      {/* Subtle background gradients */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -top-1/2 -right-1/4 w-[600px] h-[600px] rounded-full bg-primary/5 blur-3xl" />
-        <div className="absolute -bottom-1/2 -left-1/4 w-[600px] h-[600px] rounded-full bg-primary/3 blur-3xl" />
+      {/* Ambient background blurs */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-[-30%] right-[-10%] w-[700px] h-[700px] rounded-full bg-primary/[0.04] blur-[120px]" />
+        <div className="absolute bottom-[-30%] left-[-10%] w-[600px] h-[600px] rounded-full bg-primary/[0.03] blur-[100px]" />
+        <div className="absolute top-[20%] left-[30%] w-[400px] h-[400px] rounded-full bg-accent/30 blur-[80px]" />
       </div>
 
       <motion.div
-        initial={{ opacity: 0, y: 20, scale: 0.98 }}
+        initial={{ opacity: 0, y: 24, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
-        className="apple-card w-full max-w-[400px] p-8 relative z-10"
+        transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
+        className="glass-heavy w-full max-w-[400px] p-8 rounded-3xl relative z-10"
       >
         <div className="text-center mb-8">
-          <div className="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center mx-auto mb-4">
-            <svg className="w-7 h-7 text-primary-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <motion.div
+            initial={{ scale: 0.8, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ delay: 0.15, duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
+            className="w-16 h-16 rounded-[18px] bg-primary flex items-center justify-center mx-auto mb-5"
+            style={{ boxShadow: '0 4px 16px hsl(211 100% 50% / 0.3)' }}
+          >
+            <svg className="w-8 h-8 text-primary-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
             </svg>
-          </div>
-          <h1 className="text-xl font-semibold text-foreground tracking-tight">Welcome back</h1>
-          <p className="text-sm text-muted-foreground mt-1">Sign in to your clinic dashboard</p>
+          </motion.div>
+          <motion.h1
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2, duration: 0.4 }}
+            className="text-2xl font-semibold text-foreground"
+          >
+            Welcome back
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.3, duration: 0.4 }}
+            className="text-sm text-muted-foreground mt-1.5"
+          >
+            Sign in to your clinic dashboard
+          </motion.p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -86,9 +107,7 @@ export default function Login() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full h-11 rounded-xl bg-primary text-primary-foreground text-sm font-medium
-                       hover:brightness-110 active:scale-[0.98] transition-all duration-200
-                       disabled:opacity-50 disabled:pointer-events-none"
+            className="w-full btn-primary"
           >
             {loading ? (
               <motion.div
@@ -102,7 +121,7 @@ export default function Login() {
           </button>
         </form>
 
-        <p className="text-xs text-muted-foreground text-center mt-6">
+        <p className="text-[11px] text-muted-foreground/70 text-center mt-6">
           Demo: clinic1@demo.com / password123
         </p>
       </motion.div>

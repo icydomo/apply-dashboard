@@ -39,14 +39,13 @@ export default function UploadLeads() {
   };
 
   return (
-    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="space-y-6 max-w-2xl">
+    <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }} className="space-y-6 max-w-2xl">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground">Upload Leads</h1>
+        <h1 className="text-2xl font-semibold text-foreground">Upload Leads</h1>
         <p className="text-sm text-muted-foreground mt-1">Import patient contacts via CSV file</p>
       </div>
 
-      {/* Download template */}
-      <button className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline">
+      <button className="inline-flex items-center gap-1.5 text-[13px] text-primary hover:underline transition-colors">
         <Download className="w-4 h-4" />
         Download CSV Template
       </button>
@@ -57,31 +56,33 @@ export default function UploadLeads() {
         onDragLeave={() => setDragOver(false)}
         onDrop={handleDrop}
         className={`
-          apple-card border-2 border-dashed p-12 text-center transition-all duration-200 cursor-pointer
-          ${dragOver ? "border-primary bg-accent" : "border-border"}
+          apple-card border-2 border-dashed p-14 text-center transition-all duration-300 cursor-pointer
+          ${dragOver ? "border-primary bg-accent/50 scale-[1.01]" : "border-border/60 hover:border-border"}
         `}
         onClick={() => document.getElementById("file-input")?.click()}
       >
         <input id="file-input" type="file" accept=".csv,.xlsx" className="hidden" onChange={handleFileInput} />
-        <motion.div animate={{ scale: dragOver ? 1.05 : 1 }} transition={{ duration: 0.2 }}>
-          <Upload className="w-10 h-10 text-muted-foreground mx-auto mb-3" />
-          <p className="text-sm font-medium text-foreground">Drop your CSV file here</p>
-          <p className="text-xs text-muted-foreground mt-1">or click to browse</p>
+        <motion.div animate={{ scale: dragOver ? 1.08 : 1 }} transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}>
+          <div className="w-14 h-14 rounded-2xl bg-secondary/60 flex items-center justify-center mx-auto mb-4">
+            <Upload className="w-6 h-6 text-muted-foreground" />
+          </div>
+          <p className="text-[14px] font-medium text-foreground">Drop your CSV file here</p>
+          <p className="text-[12px] text-muted-foreground mt-1">or click to browse</p>
         </motion.div>
       </div>
 
       {/* File preview */}
       {file && (
-        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="apple-card p-4">
+        <motion.div initial={{ opacity: 0, y: 12, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }} className="apple-card p-5">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-accent flex items-center justify-center">
+            <div className="w-11 h-11 rounded-xl bg-accent flex items-center justify-center">
               <FileSpreadsheet className="w-5 h-5 text-primary" />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-foreground truncate">{file.name}</p>
-              <p className="text-xs text-muted-foreground">{file.size} · {file.rows} rows</p>
+              <p className="text-[13px] font-medium text-foreground truncate">{file.name}</p>
+              <p className="text-[11px] text-muted-foreground">{file.size} · {file.rows} rows</p>
             </div>
-            <button onClick={() => { setFile(null); setUploaded(false); }} className="p-1.5 rounded-lg hover:bg-secondary text-muted-foreground">
+            <button onClick={() => { setFile(null); setUploaded(false); }} className="p-1.5 rounded-lg hover:bg-secondary text-muted-foreground transition-colors">
               <X className="w-4 h-4" />
             </button>
           </div>
@@ -90,15 +91,15 @@ export default function UploadLeads() {
             <button
               onClick={handleUpload}
               disabled={uploading}
-              className="mt-4 w-full h-10 rounded-xl bg-primary text-primary-foreground text-sm font-medium hover:brightness-110 active:scale-[0.98] transition-all disabled:opacity-50"
+              className="mt-4 w-full btn-primary"
             >
               {uploading ? "Uploading..." : "Upload Leads"}
             </button>
           )}
 
           {uploaded && (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4 p-3 rounded-xl bg-[hsl(142_69%_49%/0.08)] text-center">
-              <p className="text-sm font-medium text-success">✓ {file.rows} leads uploaded successfully</p>
+            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="mt-4 p-3.5 rounded-xl bg-[hsl(142_69%_49%/0.06)] text-center">
+              <p className="text-[13px] font-medium text-success">✓ {file.rows} leads uploaded successfully</p>
             </motion.div>
           )}
         </motion.div>
